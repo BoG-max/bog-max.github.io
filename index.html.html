@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8" data-s="">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" data-s="">
+<title data-s="">Digital Portfolio</title>
+<meta name="claude:search" content="Website portfolio cá nhân môn kỹ năng số và AI, phong cách kính mờ (glassmorphism) với các quả cầu hồng bóng và tiêu đề Digital Portfolio cỡ lớn. Có trang bìa, lời mở đầu, sáu bài thực hành, tổng quan và tổng kết; thanh điều hướng nổi và nút chuyển sáng/tối. Chủ trang có thể chỉnh sửa chữ và tải ảnh, tệp lên." data-s="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&amp;family=Inter:wght@400;600;700&amp;family=Lexend:wght@400;600;700&amp;family=Nunito:wght@400;600;700&amp;family=Montserrat:wght@400;600;700&amp;family=Roboto:wght@400;500;700&amp;family=Playfair+Display:wght@400;600;700&amp;display=swap" data-s="">
+<style data-s="">
+:root{--g1:#f1d9e3;--g2:#e2b0cc;--g3:#b983b6;--glass:rgba(255,255,255,.36);--glass2:rgba(255,255,255,.26);--gb:rgba(255,255,255,.75);--cur:rgba(255,255,255,.85);--text:#4a1d3a;--mut:#7a4c6a;--acc:#7a1f55;--acc2:#c0397f;--tint:rgba(255,255,255,.55);--ha:#b8466f;--hb:#8a3f86;--hc:#d9a6e6;--sh:0 12px 40px rgba(150,40,110,.18);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--orbo:1;--ts:0 1px 10px rgba(30,0,25,.65);--g1:#1d0f1c;--g2:#3a1236;--g3:#5b2257;--glass:rgba(255,255,255,.08);--glass2:rgba(255,255,255,.06);--gb:rgba(255,255,255,.16);--cur:rgba(255,255,255,.2);--text:#fff0f8;--mut:#ffd6ec;--acc:#f6b6dc;--acc2:#ff8cc8;--tint:rgba(255,255,255,.1);--ha:#ffb3d6;--hb:#e07ac8;--hc:#8e5bd0;--sh:0 12px 40px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--orbo:1;--ts:0 1px 10px rgba(30,0,25,.65);--g1:#1d0f1c;--g2:#3a1236;--g3:#5b2257;--glass:rgba(255,255,255,.08);--glass2:rgba(255,255,255,.06);--gb:rgba(255,255,255,.16);--cur:rgba(255,255,255,.2);--text:#fff0f8;--mut:#ffd6ec;--acc:#f6b6dc;--acc2:#ff8cc8;--tint:rgba(255,255,255,.1);--ha:#ffb3d6;--hb:#e07ac8;--hc:#8e5bd0;--sh:0 12px 40px rgba(0,0,0,.4)}
+*{box-sizing:border-box}html{height:100%;scroll-padding-top:100px}
+body{margin:0;min-height:100%;overflow-x:hidden;font:400 16px/1.85 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:.01em;color:var(--text);background:linear-gradient(180deg,var(--g1) 0%,var(--g2) 62%,var(--g3) 100%) fixed}
+.glass{background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:var(--sh)}
+.deco{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb{opacity:var(--orbo,1);position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0,rgba(255,205,232,.9) 10%,#f06cbc 42%,#c42a95 78%,#a01f7c 100%);box-shadow:inset -12px -16px 40px rgba(120,0,90,.35),inset 10px 10px 30px rgba(255,255,255,.5),0 30px 60px rgba(196,42,149,.25);animation:fl 9s ease-in-out infinite}
+.o1{width:min(38vw,430px);aspect-ratio:1;right:-9vw;top:30vh}.o2{width:clamp(90px,14vw,170px);aspect-ratio:1;left:-4vw;bottom:8vh;animation-delay:-3s}.o3{width:clamp(34px,5vw,62px);aspect-ratio:1;left:14vw;top:24vh;opacity:.65;filter:blur(1px);animation-delay:-6s}
+.arc{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.5)}.a1{width:90vw;aspect-ratio:1;left:30vw;top:-62vh}.a2{width:70vw;aspect-ratio:1;left:-30vw;bottom:-52vh}
+@keyframes fl{50%{transform:translateY(-18px)}}
+@media (prefers-reduced-motion:reduce){.orb,.sheet{animation:none}}
+header{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:10;display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:1100px;margin:12px auto 0;padding:8px 20px;border-radius:24px;width:calc(100% - 28px)}
+.brand{font-weight:700;font-size:1.1rem;color:var(--acc);text-decoration:none;letter-spacing:-.01em}
+.pill{display:flex;align-items:center;gap:2px;padding:4px;border-radius:16px;background:var(--glass2);border:1px solid var(--gb)}
+body.cover .pill{display:none}
+.pill a,.ic{position:relative;display:grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:11px;color:var(--acc);text-decoration:none;font-weight:600;font-size:.82rem;border:1px solid transparent;background:none;cursor:pointer}
+.pill a:hover,.ic:hover{background:var(--tint)}.pill a[aria-current="page"]{background:var(--cur);border-color:var(--gb);box-shadow:0 2px 10px rgba(150,40,110,.15)}
+.pill a::after{content:attr(data-tip);position:absolute;top:44px;left:50%;transform:translateX(-50%);background:var(--acc);color:#fff;font-size:.7rem;padding:2px 10px;border-radius:7px;white-space:nowrap;opacity:0;pointer-events:none;transition:.15s}
+.pill a:hover::after{opacity:1}.sep{width:1px;height:20px;background:var(--gb);margin:0 4px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+main{position:relative;z-index:1;max-width:1000px;margin:26px auto 60px;padding:0 18px}
+.sheet{border-radius:32px;padding:48px 56px;animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+h1,h2,h3{margin:0;font-weight:700;color:var(--acc);text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(1.9rem,4.5vw,2.8rem);line-height:1.25;margin-bottom:26px}
+h3{font-size:1.3rem;line-height:1.4;margin-bottom:8px}
+.sub{font-size:1.2rem;margin:36px 0 4px}
+p{margin:0 0 14px;max-width:66ch;text-wrap:pretty;overflow-wrap:break-word}li{margin:0 0 8px;max-width:66ch}ul{padding-left:22px;margin:0}
+.mut,mark{color:var(--mut);background:none}
+.gc{background:var(--glass2);border:1px solid var(--gb);border-radius:22px;padding:24px 28px;margin-top:18px}.gc p:last-child{margin:0}
+.cover{min-height:calc(100svh - 150px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center;padding:20px 0}
+.hero{margin:0;font-weight:800;font-size:clamp(3.4rem,13vw,8.4rem);line-height:1;letter-spacing:-.045em;background:linear-gradient(180deg,var(--ha) 0%,var(--hb) 62%,var(--hc) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .05em .08em}
+.btn{display:inline-flex;gap:10px;align-items:center;padding:10px 24px;border-radius:99px;background:var(--glass);border:1px solid var(--gb);color:var(--acc);text-decoration:none;font-weight:700;font-size:.88rem;box-shadow:var(--sh);backdrop-filter:blur(12px)}
+.btn .rd{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--tint)}.btn.off{opacity:.4;pointer-events:none}
+.info{display:flex;flex-wrap:wrap;align-items:center;border-radius:22px;padding:14px 24px;text-align:left;gap:6px 0}
+.info>div{padding:0 22px;border-left:1px solid var(--gb);font-size:.9rem;line-height:1.5}.info>div:first-child{border:0;display:flex;gap:12px;align-items:center;padding-left:0}
+.info small{display:block;font-size:.72rem;color:var(--mut)}.info b{font-weight:600}
+.prof{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:center;padding-bottom:30px;border-bottom:1px solid var(--gb);margin-bottom:26px}
+.img{display:grid;place-items:center;align-content:center;text-align:center;gap:8px;background:var(--glass2);border:1px solid var(--gb);border-radius:24px;color:var(--mut);font-size:.82rem;padding:22px;line-height:1.5}
+.prof .img{aspect-ratio:1}.proof{min-height:200px;margin-top:16px}
+.name{font-size:clamp(2rem,5vw,3.2rem);font-weight:400;color:var(--acc);line-height:1.2;margin:0 0 8px}
+.meta{display:flex;gap:34px;flex-wrap:wrap;font-size:.78rem;margin-top:14px;color:var(--mut)}.meta b{display:block;font-size:.92rem;font-weight:500;color:var(--text);margin-top:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}.two .gc{margin:0}
+details{background:var(--glass2);border:1px solid var(--gb);border-radius:18px;margin-top:12px}
+summary{cursor:pointer;padding:16px 22px;font-weight:600;color:var(--acc);list-style:none;display:flex;justify-content:space-between;gap:14px;line-height:1.5}
+summary::after{content:"＋";color:var(--acc2)}details[open] summary::after{content:"－"}details p{padding:0 22px 18px;margin:0}
+.chip{display:inline-block;font-size:.74rem;padding:4px 15px;border-radius:99px;background:var(--glass2);border:1px solid var(--gb);color:var(--acc);margin-bottom:16px;letter-spacing:.03em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.tile{display:block;padding:24px;border-radius:22px;background:var(--glass2);border:1px solid var(--gb);text-decoration:none;color:var(--text);transition:.25s}
+.tile:hover{transform:translateY(-4px);box-shadow:var(--sh)}.tile .n{font-size:2.2rem;font-weight:800;color:var(--acc2);line-height:1}.tile b{display:block;margin:10px 0 4px;line-height:1.5;color:var(--acc)}
+.chk label{display:flex;gap:10px;padding:7px 0;cursor:pointer;line-height:1.5}.chk input{accent-color:var(--acc2)}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:40px;padding-top:24px;border-top:1px solid var(--gb);font-size:.85rem;color:var(--mut)}
+.sheet p,.sheet li,.sheet summary{text-shadow:var(--ts,none)}.foot{text-align:center;margin-top:14px;font-size:.85rem;color:var(--mut)}
+@media(max-width:720px){.sheet{padding:30px 20px;border-radius:26px}.prof,.two{grid-template-columns:1fr}.prof .img{aspect-ratio:auto;min-height:160px}.brand{display:none}body.cover .brand{display:block}header{padding:6px 10px}.pill{margin:0 auto}.pill a,.ic{min-width:28px;padding:0 4px}.info{border-radius:20px;padding:14px 18px}.info>div{padding:6px 0;border:0;width:100%}.btn{padding:9px 16px}}
+
+[hidden]{display:none!important}
+.ed{border-radius:6px}.ed:empty{display:inline-block;min-width:6ch}
+.editing .ed{outline:1.5px dashed var(--acc2);outline-offset:2px;cursor:text;padding:0 2px}.editing .ed:empty::before{content:attr(data-ph);opacity:.55}
+.ebar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:20;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 14px;border-radius:26px;max-width:calc(100% - 24px);font-size:.82rem;color:var(--text)}
+.ebar .btn{padding:8px 16px;cursor:pointer;font-family:inherit}.btn.p{background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;border:0}
+button.btn{cursor:pointer;font-family:inherit}body.own main{margin-bottom:110px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:16px}.gal figure{margin:0;position:relative}
+.gal img,.gal video{width:100%;max-height:440px;object-fit:cover;border-radius:16px;border:1px solid var(--gb);display:block;background:var(--glass2)}
+.x{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.62);color:#fff;cursor:pointer;line-height:1;font-size:14px}
+.fl{list-style:none;padding:0;margin:10px 0 0}.fl li{display:flex;align-items:center;gap:10px;padding:9px 14px;border:1px solid var(--gb);border-radius:14px;background:var(--glass2);margin:0 0 8px;max-width:none}
+.fl a{color:var(--acc);font-weight:600;word-break:break-all;text-decoration:none}.fl small{color:var(--mut);white-space:nowrap}.fl .x{position:static;margin-left:auto;flex:none}
+.add{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}.add input{flex:1 1 150px;padding:9px 14px;border-radius:12px;border:1px solid var(--gb);background:var(--glass2);color:var(--text);font:inherit;font-size:.85rem}
+.up{margin-top:12px}.prof .img.has{padding:0;overflow:hidden}.avatar{width:100%;height:100%;object-fit:cover}
+.ph2{color:var(--mut);font-size:.85rem}.fg{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.ebar select{padding:6px 10px;border-radius:10px;border:1px solid var(--gb);background:var(--glass2);color:var(--text);font:inherit;font-size:.8rem;max-width:150px}.ebar .fg .btn{padding:5px 12px}
+
+.ed{white-space:pre-wrap}
+.editing .ed,.ed.sized{display:inline-block;vertical-align:top;max-width:100%;box-sizing:border-box}
+.editing .ed{resize:horizontal;overflow:hidden;min-width:8ch;padding:2px 8px;border-radius:10px}
+.editing .ed:focus{outline-style:solid}
+option{background:#fff;color:#4a1d3a}
+:root[data-theme="dark"] option{background:#2a1230;color:#fff0f8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) option{background:#2a1230;color:#fff0f8}}
+.ebar{flex-direction:column;align-items:stretch;gap:10px;width:min(620px,calc(100% - 20px));padding:14px 16px;border-radius:22px;background:color-mix(in srgb,var(--g1) 94%,transparent);max-height:62vh;overflow:auto}
+.ebar .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ebar .lb{font-size:.78rem;font-weight:700;color:var(--acc);min-width:92px}
+.ebar .btn{padding:8px 14px;min-width:42px;justify-content:center}
+.ebar select{flex:1 1 150px;max-width:none;padding:9px 12px;font-size:.85rem}
+.ebar input{flex:1 1 180px;padding:9px 14px;border-radius:12px;border:1px solid var(--gb);background:var(--glass2);color:var(--text);font:inherit;font-size:.85rem}
+.ebar .hint{font-size:.8rem;color:var(--mut);line-height:1.5}
+body.editmode main{margin-bottom:330px}
+</style></head><body><script id="data" type="application/json">{"t":{"name":"Nông Thị Quỳnh Anh","major":"Luật Kinh Doanh","school":"Trường Đại học Luật","sid":"25063024","faculty":"Luật Kinh Doanh","cls":"VNU 1001 QHL5"},"img":{},"files":{},"links":{},"st":{},"g":{}}</script><script id="app">
+var I={home:'<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>',grid:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>',flag:'<svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg>',moon:'<svg viewBox="0 0 24 24"><path d="M20 14A8 8 0 0110 4a8 8 0 1010 10z"/></svg>',sun:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>',img:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-9 9"/></svg>',L:'<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>',R:'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>'};
+var ph=function(t){return '<div class="img proof">'+I.img+'<span>['+t+']</span></div>'};
+var L=[
+{t:"Thao tác với tệp tin và thư mục",tag:"Bài 1 · Máy tính và thiết bị ngoại vi · Bài tập 1 mục 1.4",
+g:"Xây dựng cấu trúc thư mục khoa học và quy tắc đặt tên tệp nhất quán để quản lý tài liệu học tập dễ tìm, dễ sao lưu.",
+p:"Sơ đồ cây thư mục tối ưu cùng bảng quy tắc đặt tên tệp, kèm ảnh chụp minh họa.",pi:"Ảnh chụp cấu trúc thư mục",
+s:[["Chuẩn bị","Rà soát tài liệu hiện có, xác định các nhóm: học kỳ, môn học, loại tệp (bài giảng, bài tập, tài liệu tham khảo)."],["Thiết kế cấu trúc","Chia thư mục theo ba cấp: Học kỳ → Môn học → Loại tài liệu. Hạn chế lồng quá sâu."],["Đặt quy tắc tên","Dùng mẫu NămThángNgày_Môn_NộiDung_v1, không dấu cách, không ký tự đặc biệt."],["Kiểm tra & chụp ảnh","Thử tìm lại tệp bất kỳ trong 10 giây, chụp ảnh cấu trúc cuối cùng."]],
+e:"Giải thích vì sao thiết kế này hợp lý: tìm nhanh, tránh trùng lặp, thuận tiện sao lưu lên đám mây."},
+{t:"Tìm kiếm và đánh giá thông tin học thuật",tag:"Bài 2 · Khai thác dữ liệu và thông tin · Bài tập 2 mục 2.4",
+g:"Sử dụng toán tử tìm kiếm nâng cao và đánh giá độ tin cậy của các nguồn thông tin học thuật.",
+p:"Ảnh chụp kết quả tìm kiếm với 3–4 toán tử cùng bảng đánh giá nguồn tin.",pi:"Ảnh chụp kết quả tìm kiếm",
+s:[["Xác định chủ đề","Nêu rõ câu hỏi nghiên cứu và từ khóa chính."],["Tìm kiếm nâng cao","Dùng site:, filetype:, dấu ngoặc kép, OR, dấu trừ để thu hẹp kết quả."],["Chụp & phân tích","Ghi lại toán tử nào cho kết quả tốt nhất và lý do."],["Đánh giá nguồn","Lập bảng: tác giả, năm, nơi xuất bản, độ tin cậy, mức phù hợp."]],
+e:"Phân tích chiến lược tìm kiếm: đã thử gì, điều chỉnh ra sao, nguồn nào đáng tin nhất."},
+{t:"Viết Prompt hiệu quả cho tác vụ học tập",tag:"Bài 3 · Tổng quan về trí tuệ nhân tạo · Bài tập 2 mục 3.4",
+g:"So sánh prompt ban đầu và prompt cải tiến để hiểu cách AI xử lý yêu cầu.",
+p:"Bảng so sánh hai phiên bản prompt cùng kết quả đầu ra từ AI.",pi:"Ảnh so sánh Prompt 1 và Prompt 2",
+s:[["Chọn tác vụ","Ví dụ: tóm tắt bài đọc, lập dàn ý, giải thích khái niệm."],["Prompt ban đầu","Viết một yêu cầu ngắn, chưa có ngữ cảnh."],["Cải tiến prompt","Thêm vai trò, bối cảnh, mục tiêu, định dạng đầu ra, ràng buộc."],["So sánh kết quả","Đối chiếu hai đầu ra và rút ra nguyên tắc viết prompt."]],
+e:"Giải thích cơ chế: AI dự đoán dựa trên ngữ cảnh, càng rõ ràng thì kết quả càng sát nhu cầu."},
+{t:"Công cụ hợp tác trực tuyến cho dự án nhóm",tag:"Bài 4 · Giao tiếp và hợp tác trong môi trường số · Bài tập 3 mục 4.4",
+g:"Sử dụng công cụ quản lý dự án để lập kế hoạch, phân công và theo dõi tiến độ nhóm.",
+p:"Ảnh chụp bảng công việc, phân công và tiến độ trên công cụ đã chọn.",pi:"Ảnh chụp công cụ quản lý dự án",
+s:[["Chọn công cụ","Trello, Notion, Google Workspace... kèm lý do chọn."],["Lập kế hoạch","Chia nhiệm vụ, đặt người phụ trách và hạn chót."],["Phối hợp","Trao đổi, bình luận, cập nhật trạng thái trực tiếp."],["Theo dõi","Chụp màn hình tiến độ và các tính năng nâng cao đã dùng."]],
+e:"Mô tả công cụ giúp tối ưu quy trình làm việc nhóm như thế nào."},
+{t:"Sáng tạo nội dung với AI tạo sinh",tag:"Bài 5 · Sáng tạo nội dung số · Bài tập 2 mục 5.4",
+g:"Tạo một sản phẩm số hoàn chỉnh (hình ảnh, video hoặc bài viết) với sự hỗ trợ của AI.",
+p:"Sản phẩm nội dung số hoàn thiện cùng mô tả quy trình sản xuất.",pi:"Sản phẩm: ảnh, video hoặc bài viết",
+s:[["Lên ý tưởng","Xác định chủ đề, đối tượng và thông điệp."],["Chọn công cụ AI","Ghi rõ công cụ và lý do lựa chọn."],["Sản xuất","Tạo, chỉnh sửa nhiều vòng cho đến khi đạt chất lượng."],["Hoàn thiện","Kiểm tra lỗi, ghi nguồn và nêu phần AI hỗ trợ."]],
+e:"Nêu rõ phần nào do AI hỗ trợ, phần nào là sáng tạo của bản thân."},
+{t:"Sử dụng AI có trách nhiệm",tag:"Bài 6 · An toàn và liêm chính học thuật · Bài tập 4 mục 6.4",
+g:"Xây dựng bộ nguyên tắc cá nhân về sử dụng AI có trách nhiệm trong học tập và nghiên cứu.",
+p:"Bộ 5–7 nguyên tắc cá nhân gắn với chính sách và các vấn đề đạo đức của AI.",pi:"Bộ nguyên tắc cá nhân",
+s:[["Tìm hiểu chính sách","Đọc quy định của nhà trường và hướng dẫn về AI trong giáo dục."],["Phân tích đạo đức","Đạo văn, thiên kiến, quyền riêng tư, độ chính xác của thông tin."],["Viết nguyên tắc","Soạn 5–7 nguyên tắc cụ thể, thực hiện được."],["Đề xuất giải pháp","Với mỗi thách thức, nêu cách ứng xử của bản thân."]],
+e:"Liên hệ từng nguyên tắc với chính sách; ví dụ: luôn trích dẫn khi dùng AI, kiểm chứng thông tin, không nhập dữ liệu cá nhân."}
+];
+var R=["Thiết kế & cấu trúc Portfolio","Bài 1 · Quản lý tệp và thư mục","Bài 2 · Tìm kiếm & đánh giá thông tin","Bài 3 · Viết prompt hiệu quả","Bài 4 · Hợp tác trực tuyến","Bài 5 · Sáng tạo nội dung với AI","Bài 6 · AI có trách nhiệm","Tổng kết và tự đánh giá"];
+
+var ORIG=document.getElementById("data").textContent;
+var FONTS=[["Mặc định",""],["Inter","'Inter',sans-serif"],["Lexend","'Lexend',sans-serif"],["Nunito","'Nunito',sans-serif"],["Montserrat","'Montserrat',sans-serif"],["Roboto","'Roboto',sans-serif"],["Playfair Display","'Playfair Display',serif"],["Georgia","Georgia,serif"]];
+function ffOK(x){return FONTS.some(function(f){return f[1]==x})?(x||""):""}
+function norm(o){o=o||{};o.t=o.t||{};o.st=o.st||{};o.g=o.g||{};o.img=o.img||{};o.files=o.files||{};o.links=o.links||{};return o}
+var RO=true,mode="ro",D=norm(JSON.parse(ORIG)),E=false,owner=false,dirty=false,artifact=null,assets=null;
+I.book='<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13"/></svg>';
+var SHELL='<div class="deco" aria-hidden="true"><i class="arc a1"></i><i class="arc a2"></i><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div><header class="glass"><a class="brand" href="#bia">Digital Portfolio</a><nav class="pill" id="nav" aria-label="Điều hướng"></nav><button class="ic" id="theme" aria-label="Đổi giao diện sáng/tối" title="Sáng / tối"></button></header><main id="main"></main><div class="ebar glass" id="bar" hidden></div>';
+document.body.insertAdjacentHTML("afterbegin",SHELL);
+var main=document.getElementById("main"),nav=document.getElementById("nav"),bar=document.getElementById("bar");
+function esc(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
+function T(k,d){var v=(k in D.t)?D.t[k]:d,s=D.st[k]||{},fs=Number(s.fs)||0,w=Number(s.w)||0,ff=ffOK(s.ff),cs=(s.b?'font-weight:700;':'')+(fs?'font-size:'+fs+'px;':'')+(w?'width:'+w+'px;':'')+(ff?'font-family:'+ff+';':'');return '<span class="ed'+(w?' sized':'')+'" data-k="'+esc(k)+'" data-ph="'+esc(d)+'"'+(cs?' style="'+esc(cs)+'"':'')+(E?' contenteditable="true" spellcheck="false"':'')+'>'+esc(v)+'</span>'}
+function kb(n){return n>1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB"}
+function xb(kind,key,i){return E?'<button class="x" data-a="del" data-kind="'+kind+'" data-key="'+esc(key)+'" data-i="'+i+'" aria-label="Xóa">✕</button>':''}
+function media(k){var a=D.img[k]||[],h='';
+ if(a.length)h='<div class="gal">'+a.map(function(o,i){var u=esc(o.url);return '<figure>'+((o.t||"").indexOf("video/")==0?'<video controls preload="metadata" src="'+u+'"></video>':'<img src="'+u+'" alt="'+esc(o.n||"Ảnh minh chứng")+'">')+xb("img",k,i)+'</figure>'}).join("")+'</div>';
+ else h='<div class="img proof">'+I.img+'<span>[Ảnh minh chứng]</span></div>';
+ return h+(E&&assets?'<button class="btn up" data-a="upimg" data-key="'+k+'">'+I.img+' Tải ảnh / video lên</button>':'')}
+function attach(k){var f=D.files[k]||[],l=D.links[k]||[];if(!f.length&&!l.length&&!E)return '';
+ var h='<h3 class="sub" style="margin-top:26px">Tệp &amp; liên kết đính kèm</h3><ul class="fl">';
+ h+=f.map(function(o,i){return '<li>📄 <a href="#" data-a="open" data-key="'+esc(k)+'" data-i="'+i+'">'+esc(o.n||"Tệp")+'</a><small>'+(o.s?kb(o.s):"")+'</small>'+xb("files",k,i)+'</li>'}).join("");
+ h+=l.map(function(o,i){return /^https:\/\//.test(o.u)?'<li>🔗 <a href="'+esc(o.u)+'" target="_blank" rel="noopener noreferrer">'+esc(o.n||o.u)+'</a>'+xb("links",k,i)+'</li>':''}).join("")+'</ul>';
+ if(!f.length&&!l.length)h+='<p class="ph2">Chưa có tệp hoặc liên kết nào.</p>';
+ if(E){h+=(assets?'<button class="btn up" data-a="upfile" data-key="'+k+'">'+I.book+' Tải tệp PDF / văn bản lên</button>':'')+'<div class="add"><input id="ln-'+k+'" placeholder="Tên liên kết (vd: Video bài 5)"><input id="lu-'+k+'" placeholder="https://..."><button class="btn" data-a="addlink" data-key="'+k+'">Thêm</button></div>'}
+ return h}
+function cover(){return '<div class="cover"><h1 class="hero">Digital<br>Portfolio</h1><a class="btn" href="#loi-mo-dau"><span class="rd">'+I.book+'</span>Tham quan</a><div class="info glass"><div><span class="rd btn" style="padding:0;width:38px;height:38px;justify-content:center;box-shadow:none">'+I.book+'</span><span><b>'+T("school","[Tên trường / cơ sở đào tạo]")+'</b><small>'+T("faculty","[Tên khoa / viện]")+'</small></span></div><div><small>Sinh viên</small>'+T("name","[Họ và tên]")+'</div><div><small>Mã sinh viên</small>'+T("sid","[Mã sinh viên]")+'</div><div><small>Mã lớp</small>'+T("cls","[Mã lớp]")+'</div></div></div>'}
+var P=["loi-mo-dau"].concat(L.map(function(_,i){return"bai-0"+(i+1)}),["tong-quan","tong-ket"]);
+nav.innerHTML='<a href="#loi-mo-dau" data-tip="Lời mở đầu" data-v="loi-mo-dau">'+I.home+'</a>'+L.map(function(_,i){return'<a href="#bai-0'+(i+1)+'" data-tip="Bài 0'+(i+1)+'" data-v="bai-0'+(i+1)+'">0'+(i+1)+'</a>'}).join("")+'<span class="sep"></span><a href="#tong-quan" data-tip="Tổng quan" data-v="tong-quan">'+I.grid+'</a><a href="#tong-ket" data-tip="Tổng kết" data-v="tong-ket">'+I.flag+'</a>';
+function pager(v){var k=P.indexOf(v),a=k>0?P[k-1]:null,b=k<P.length-1?P[k+1]:null;
+return '<div class="pager"><a class="btn'+(a?'':' off')+'" href="#'+(a||v)+'">'+I.L+' Trang trước</a><span>Trang '+(k+1)+' / '+P.length+'</span><a class="btn'+(b?'':' off')+'" href="#'+(b||v)+'">Trang sau '+I.R+'</a></div><div class="foot">'+T("name","[Họ và tên]")+'</div>'}
+function lab(i){var b=L[i],k="l"+(i+1);
+return '<span class="chip">'+b.tag+'</span><h1>'+b.t+'</h1><div class="gc"><h3>Mục tiêu</h3><p class="mut">'+T(k+".g",b.g)+'</p></div><div class="gc"><h3>Sản phẩm cuối cùng</h3><p class="mut">'+T(k+".p",b.p)+'</p>'+media(k)+attach(k)+'</div><h3 class="sub">Các bước thực hiện</h3>'
++b.s.map(function(s,j){return'<details'+(j==0||E?' open':'')+'><summary>'+(j+1)+'. '+s[0]+'</summary><p class="mut">'+T(k+".s"+j,s[1])+'</p></details>'}).join("")
++'<div class="gc"><h3>Giải thích &amp; đánh giá</h3><p class="mut">'+T(k+".e",b.e)+'</p></div>'}
+function home(){var av=(D.img.avatar||[])[0];
+return '<h1>Lời mở đầu</h1><div class="prof"><div>'+(av?'<div class="img has"><img class="avatar" src="'+esc(av.url)+'" alt="Ảnh chân dung"></div>':'<div class="img">'+I.img+'<span>[Ảnh chân dung]</span></div>')+(E&&assets?'<button class="btn up" data-a="upavatar" data-key="avatar">'+I.img+' Tải ảnh chân dung</button>':'')+'</div><div><div class="name">'+T("name","[Họ và tên]")+'</div><b>'+T("major","[Tên chuyên ngành]")+' · '+T("school","[Tên trường]")+'</b><p class="mut" style="margin-top:8px">'+T("bio","[Viết vài dòng về bản thân, ngành học và những chủ đề bạn quan tâm.]")+'</p><div class="meta"><span>Mã sinh viên<b>'+T("sid","[Mã sinh viên]")+'</b></span><span>Mã lớp<b>'+T("cls","[Mã lớp]")+'</b></span></div></div></div>'
++'<p class="mut">'+T("intro","Portfolio tập hợp sáu bài thực hành của học phần kỹ năng số: quản lý tệp, tìm kiếm học thuật, viết prompt, hợp tác trực tuyến, sáng tạo với AI và sử dụng AI có trách nhiệm.")+'</p>'
++'<div class="two"><div class="gc"><h3>Mục tiêu học tập và định hướng</h3><p class="mut">'+T("goal","Phát triển kỹ năng số vững vàng, dùng AI hiệu quả và liêm chính trong học tập, nghiên cứu. [Định hướng nghề nghiệp của bạn.]")+'</p></div><div class="gc"><h3>Mục tiêu của portfolio</h3><p class="mut">'+T("pgoal","Thể hiện các kỹ năng số đã học, lưu trữ sản phẩm cá nhân để dễ truy cập và chia sẻ, và nhìn lại quá trình tiến bộ của bản thân.")+'</p></div></div>'}
+function over(){return '<h1>Tổng quan dự án</h1><div class="grid">'+L.map(function(b,i){return'<a class="tile" href="#bai-0'+(i+1)+'"><span class="n">0'+(i+1)+'</span><b>'+b.t+'</b><span class="mut" style="font-size:.8rem">'+b.tag.split(" · ")[1]+'</span></a>'}).join("")+'</div><div class="gc"><h3>Danh sách kiểm tra trước khi nộp</h3><div class="chk">'+R.map(function(r){return'<label><input type="checkbox"> '+r+'</label>'}).join("")+'</div></div>'}
+function fin(){return '<h1>Tổng kết</h1><div class="gc"><h3>Trải nghiệm và cảm nhận</h3><p class="mut">'+T("f1","[Chia sẻ cảm nhận về quá trình thực hiện Portfolio: điều thú vị, điều bất ngờ.]")+'</p></div><div class="gc"><h3>Kiến thức và kỹ năng quan trọng nhất</h3><p class="mut">'+T("f2","Quản lý tệp và thư mục khoa học; tìm kiếm và đánh giá thông tin học thuật; viết prompt hiệu quả; hợp tác trực tuyến; sáng tạo nội dung với AI; sử dụng AI có trách nhiệm.")+'</p></div><div class="two"><div class="gc"><h3>Thách thức và bài học</h3><p class="mut">'+T("f3","[Khó khăn đã gặp, cách vượt qua và bài học rút ra.]")+'</p></div><div class="gc"><h3>Áp dụng trong tương lai</h3><p class="mut">'+T("f4","[Bạn sẽ dùng các kỹ năng này vào học tập, nghiên cứu và công việc như thế nào?]")+'</p></div></div>'}
+function render(keep){var y=window.scrollY,v=location.hash.slice(1);if(v!="bia"&&P.indexOf(v)<0)v="bia";cur=null;document.body.style.fontFamily=ffOK(D.g.ff);document.body.style.fontSize=D.g.fs?(Number(D.g.fs)||16)+"px":"";
+document.body.classList.toggle("cover",v=="bia");main.className=E?"editing":"";document.body.classList.toggle("editmode",E);
+main.innerHTML=v=="bia"?cover():'<div class="sheet glass">'+(v=="loi-mo-dau"?home():v=="tong-quan"?over():v=="tong-ket"?fin():lab(P.indexOf(v)-1))+pager(v)+'</div>';
+[].forEach.call(nav.querySelectorAll("a"),function(a){a.removeAttribute("aria-current");if(a.dataset.v==v){a.setAttribute("aria-current","page");a.scrollIntoView({block:"nearest",inline:"center"})}});window.scrollTo(0,keep?y:0);watch()}
+var cur=null;
+function fopts(c){return FONTS.map(function(f,i){return '<option value="'+i+'"'+(f[1]==(c||"")?" selected":"")+'>'+esc(f[0])+'</option>'}).join("")}
+function setSt(k,p,v){var s=D.st[k]=D.st[k]||{};if(v==null||v===""||v===0||v===false)delete s[p];else s[p]=v;dirty=true}
+function styleAll(k){[].forEach.call(main.querySelectorAll(".ed"),function(n){if(n.dataset.k!=k)return;var s=D.st[k]||{};n.style.fontWeight=s.b?"700":"";n.style.fontSize=s.fs?s.fs+"px":"";n.style.fontFamily=ffOK(s.ff);n.style.width=s.w?s.w+"px":"";n.classList.toggle("sized",!!s.w)})}
+function sizeOf(n){var s=D.st[n.dataset.k]||{};return Number(s.fs)||Math.round(parseFloat(getComputedStyle(n).fontSize))||16}
+function say(t){var m=document.getElementById("msg");if(m)m.textContent=t}
+var peek=false;
+function drawBar(){var m=mode;bar.hidden=(m=="ro"||(m=="locked"&&!peek));document.body.classList.toggle("own",!bar.hidden);if(bar.hidden)return;var h;
+if(m=="setup")h='<div class="row"><span class="hint" id="msg">Chưa có chủ trang. Đặt mật khẩu khôi phục để chọn laptop này làm máy duy nhất có quyền chỉnh sửa.</span></div><div class="row"><input id="pw" type="password" placeholder="Mật khẩu (ít nhất 6 ký tự)"><button class="btn p" data-a="setup">Chọn máy này làm chủ</button></div>';
+else if(m=="locked")h='<div class="row"><span class="hint" id="msg">🔒 Máy này chưa được cấp quyền chỉnh sửa (chỉ xem).</span></div><div class="row"><input id="pw" type="password" placeholder="Mật khẩu chủ trang"><button class="btn" data-a="unlock">Mở khóa phiên này</button></div>';
+else h=E?editRows()+'<div class="row"><button class="btn p" data-a="save">⬇ Tải bản đã sửa về</button><button class="btn" data-a="ro">⬇ Xuất bản chỉ xem</button><button class="btn" data-a="exit">Thoát</button></div>':'<div class="row"><button class="btn" data-a="edit">✎ Chỉnh sửa trang</button><button class="btn" data-a="save">⬇ Tải bản đã sửa về</button><button class="btn" data-a="ro">⬇ Xuất bản chỉ xem</button></div>';
+bar.innerHTML=h}
+function build(ro){var h=[].map.call(document.head.querySelectorAll("[data-s]"),function(n){return n.outerHTML}).join("\n"),d=JSON.parse(JSON.stringify(D)),app=document.getElementById("app").textContent;
+if(ro){delete d.sec;app=app.replace("var RO=false,","var RO=true,")}
+return '<!DOCTYPE html>\n<html lang="vi"><head>'+h+'</head><body><script id="data" type="application/json">'+JSON.stringify(d).replace(/</g,"\\u003c")+'<'+'/script><script id="app">'+app+'<'+'/script></body></html>'}
+function pick(acc,multi,cb){var i=document.createElement("input");i.type="file";i.accept=acc;i.multiple=multi;i.onchange=function(){cb([].slice.call(i.files))};i.click()}
+async function upload(kind,key,files,single){for(var n=0;n<files.length;n++){var f=files[n];say("Đang tải "+f.name+"...");
+ try{var r=await assets.upload(f);var o={id:r.id,url:r.url,n:f.name,t:r.contentType||f.type,s:r.sizeBytes||f.size};if(single)D.img[key]=[o];else{(D[kind][key]=D[kind][key]||[]).push(o)}dirty=true}
+ catch(e){say("Không tải được "+f.name+": "+((e&&e.message)||"lỗi"));return}}
+ render(true);drawBar()}
+document.addEventListener("click",async function(e){var b=e.target.closest("[data-a]");if(!b)return;var a=b.dataset.a,k=b.dataset.key;if(b.tagName=="A")e.preventDefault();
+ if(a=="setup"){await doSetup()}else if(a=="unlock"){await doUnlock()}else if(a=="ro"){saveFile(build(true),"portfolio-chi-xem.html");say("Đã tải bản chỉ xem. Gửi file này cho người khác xem.")}else if(a=="open"){openFile(k,+b.dataset.i)}else if(a=="wauto"){if(!cur){say("Bấm vào một đoạn chữ trước");return}setSt(cur.dataset.k,"w",0);styleAll(cur.dataset.k);cur.style.width="";say("Có thay đổi chưa lưu")}else if(a=="b"||a=="s-"||a=="s+"){if(!cur){say("Bấm vào một đoạn chữ trước");return}var ck=cur.dataset.k,cs=D.st[ck]||{};if(a=="b")setSt(ck,"b",!cs.b);else setSt(ck,"fs",Math.min(72,Math.max(10,sizeOf(cur)+(a=="s+"?1:-1))));styleAll(ck);say("Có thay đổi chưa lưu")}
+ else if(a=="g-"||a=="g+"){D.g.fs=Math.min(22,Math.max(13,(Number(D.g.fs)||16)+(a=="g+"?1:-1)));dirty=true;document.body.style.fontSize=D.g.fs+"px";say("Có thay đổi chưa lưu")}
+ else if(a=="edit"){E=true;render(true);drawBar()}
+ else if(a=="exit"){if(dirty){D=norm(JSON.parse(ORIG));dirty=false}E=false;render(true);drawBar()}
+ else if(a=="save"){say("Đang lưu...");b.disabled=true;try{saveFile(build(false),"portfolio.html");ORIG=JSON.stringify(D);dirty=false;b.disabled=false;say("Đã tải file mới về máy. Hãy dùng file này làm bản chính của bạn.")}catch(x){b.disabled=false;say("Chưa tải được: "+((x&&x.message)||"lỗi"))}}
+ else if(a=="upimg")pick("image/*,video/*",true,function(f){upload("img",k,f,false)});
+ else if(a=="upavatar")pick("image/*",false,function(f){upload("img",k,f,true)});
+ else if(a=="upfile")pick("application/pdf,.pdf,.txt,.md,.csv,.json,image/*,video/*",true,function(f){upload("files",k,f,false)});
+ else if(a=="del"){var arr=D[b.dataset.kind][k];arr.splice(+b.dataset.i,1);dirty=true;render(true);drawBar()}
+ else if(a=="addlink"){var n=document.getElementById("ln-"+k),u=document.getElementById("lu-"+k),url=u.value.trim();
+  if(!/^https:\/\//.test(url)){say("Liên kết phải bắt đầu bằng https://");return}
+  (D.links[k]=D.links[k]||[]).push({n:n.value.trim()||url,u:url});dirty=true;render(true);drawBar()}});
+main.addEventListener("input",function(e){var t=e.target.closest(".ed");if(!t)return;var k=t.dataset.k;D.t[k]=t.textContent;dirty=true;t._w=0;
+ [].forEach.call(main.querySelectorAll(".ed"),function(n){if(n!==t&&n.dataset.k==k)n.textContent=D.t[k]});say("Có thay đổi chưa lưu")});
+main.addEventListener("keydown",function(e){if(e.key=="Enter"&&e.target.closest(".ed")){e.preventDefault();document.execCommand("insertText",false,"\n")}});
+main.addEventListener("paste",function(e){if(!e.target.closest(".ed"))return;e.preventDefault();document.execCommand("insertText",false,(e.clipboardData||window.clipboardData).getData("text/plain"))});
+var ro=null;
+function watch(){if(ro){ro.disconnect();ro=null}if(!E||!window.ResizeObserver)return;var tm={};ro=new ResizeObserver(function(es){es.forEach(function(en){var n=en.target;if(!n._w)return;var w=n.offsetWidth;if(Math.abs(w-n._w)>3){clearTimeout(tm[n.dataset.k]);tm[n.dataset.k]=setTimeout(function(){var k=n.dataset.k;setSt(k,"w",Math.round(n.offsetWidth));n._w=n.offsetWidth;styleAll(k);say("Có thay đổi chưa lưu")},250)}})});[].forEach.call(main.querySelectorAll(".ed"),function(n){ro.observe(n)})}
+main.addEventListener("pointerdown",function(e){var t=e.target.closest(".ed");if(t&&E)t._w=t.offsetWidth});
+document.addEventListener("pointerup",function(){setTimeout(function(){[].forEach.call(main.querySelectorAll(".ed"),function(n){n._w=0})},500)});
+function editRows(){return '<div class="row"><span class="hint" id="msg">'+(dirty?"Có thay đổi chưa lưu":"Bấm vào chữ để sửa. Kéo góc phải dưới của ô chữ để đổi độ rộng; Enter để xuống dòng.")+'</span></div><div class="row"><span class="lb">Toàn trang</span><select id="gf" aria-label="Font toàn trang">'+fopts(D.g.ff)+'</select><button class="btn" data-a="g-">A−</button><button class="btn" data-a="g+">A+</button></div><div class="row"><span class="lb">Ô đang chọn</span><button class="btn" data-a="b"><b>B</b></button><button class="btn" data-a="s-">A−</button><button class="btn" data-a="s+">A+</button><select id="ff" aria-label="Font ô đang chọn">'+fopts("")+'</select><button class="btn" data-a="wauto">↔ Tự động</button></div>'}
+var DEVP="pf-dev-";
+function hx(a){return [].map.call(new Uint8Array(a),function(x){return("0"+x.toString(16)).slice(-2)}).join("")}
+function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(hx)}
+function rnd(){var a=new Uint8Array(16);crypto.getRandomValues(a);return hx(a)}
+function setMode(m){mode=m;owner=(m=="owner");assets=owner?{upload:localUpload}:null;drawBar()}
+async function initOwner(){if(RO){setMode("ro");return}
+ try{if(!D.sec){setMode("setup");return}var tk=null;try{tk=localStorage.getItem(DEVP+D.sec.id)}catch(e){}
+  if(tk&&(await sha(tk))==D.sec.dev){setMode("owner");return}setMode("locked")}catch(e){setMode("ro")}}
+async function doSetup(){var pw=document.getElementById("pw").value;if(pw.length<6){say("Mật khẩu cần ít nhất 6 ký tự");return}
+ var id=rnd().slice(0,10),tk=rnd(),salt=rnd();
+ try{localStorage.setItem(DEVP+id,tk)}catch(e){say("Trình duyệt không cho lưu mã máy. Hãy mở file bằng Chrome hoặc Edge ở chế độ thường (không ẩn danh).");return}
+ D.sec={id:id,salt:salt,pw:await sha(salt+pw),dev:await sha(tk)};ORIG=JSON.stringify(D);dirty=true;setMode("owner");say("Đã chọn laptop này làm chủ. Bấm “Tải bản đã sửa về” để lưu file có khóa này.")}
+async function doUnlock(){var pw=document.getElementById("pw").value;if((await sha(D.sec.salt+pw))==D.sec.pw){setMode("owner");say("Đã mở khóa trong phiên này. Tải bản đã sửa về sau khi chỉnh.")}else say("Sai mật khẩu")}
+function readURL(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result)};r.onerror=function(){rej(new Error("Không đọc được tệp"))};r.readAsDataURL(f)})}
+async function localUpload(f){
+ if(f.type.indexOf("image/")==0&&f.type!="image/svg+xml"&&f.type!="image/gif"){var url=await readURL(f);
+  var im=await new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=function(){rej(new Error("Ảnh bị lỗi"))};i.src=url});
+  var sc=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
+  var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+  var out=c.toDataURL("image/jpeg",.85);return {id:rnd(),url:out,contentType:"image/jpeg",sizeBytes:Math.round(out.length*.75)}}
+ if(f.size>8*1048576)throw new Error("Tệp quá lớn (tối đa 8 MB để file portfolio không quá nặng)");
+ return {id:rnd(),url:await readURL(f),contentType:f.type,sizeBytes:f.size}}
+function openFile(k,i){var o=(D.files[k]||[])[i];if(!o)return;if(o.url.indexOf("data:")!=0){window.open(o.url,"_blank");return}
+ var p=o.url.split(","),mt=(p[0].match(/data:([^;]+)/)||[])[1]||"application/octet-stream",bin=atob(p[1]),a=new Uint8Array(bin.length);for(var j=0;j<bin.length;j++)a[j]=bin.charCodeAt(j);window.open(URL.createObjectURL(new Blob([a],{type:mt})),"_blank")}
+function saveFile(html,name){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));a.download=name||"portfolio.html";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500)}
+document.addEventListener("keydown",function(e){if(e.ctrlKey&&e.shiftKey&&String(e.key).toLowerCase()=="k"&&mode=="locked"){peek=true;drawBar()}});
+window.addEventListener("beforeunload",function(e){if(dirty){e.preventDefault();e.returnValue=""}});
+window.addEventListener("hashchange",function(){render()});
+main.addEventListener("focusin",function(e){var t=e.target.closest(".ed");if(!t)return;cur=t;var s=D.st[t.dataset.k]||{},sel=document.getElementById("ff");if(sel)sel.value=Math.max(0,FONTS.findIndex(function(f){return f[1]==ffOK(s.ff)}))});
+document.addEventListener("change",function(e){var id=e.target.id;if(id=="gf"){D.g.ff=FONTS[+e.target.value][1];dirty=true;document.body.style.fontFamily=ffOK(D.g.ff);say("Có thay đổi chưa lưu")}else if(id=="ff"){if(!cur){say("Bấm vào một đoạn chữ trước");return}setSt(cur.dataset.k,"ff",FONTS[+e.target.value][1]);styleAll(cur.dataset.k);say("Có thay đổi chưa lưu")}});
+var th=document.getElementById("theme"),root=document.documentElement;
+function dark(){var t=root.getAttribute("data-theme");return t?t=="dark":matchMedia("(prefers-color-scheme:dark)").matches}
+function icon(){th.innerHTML=dark()?I.sun:I.moon}
+th.onclick=function(){var n=dark()?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem("pf-theme",n)}catch(e){}icon()};
+try{var sv=localStorage.getItem("pf-theme");if(sv)root.setAttribute("data-theme",sv)}catch(e){}
+icon();render();
+initOwner();
+</script></body></html>
